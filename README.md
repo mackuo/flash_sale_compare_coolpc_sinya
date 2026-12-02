@@ -1,0 +1,2 @@
+# flash_sale_compare_coolpc_sinya
+原價屋與欣亞限時下殺比價
