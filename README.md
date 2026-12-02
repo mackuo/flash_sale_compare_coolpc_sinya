@@ -21,3 +21,14 @@
 - 公開 repo 若 60 天沒有任何活動，GitHub 會自動停用排程，需到 Actions 頁面重新啟用。
 - 排程頻率在 `.github/workflows/update.yml` 的 cron 修改；請勿設太頻繁，對店家網站友善。
 - GitHub 的機房 IP 可能被店家擋下；若 Actions 失敗，請看執行紀錄的錯誤訊息。
+
+---
+## 若 GitHub Actions 連不上店家（例如欣亞 ConnectTimeout）：改在自己電腦更新
+GitHub 的伺服器在海外，店家可能擋掉，這時改用台灣的自家電腦抓資料，再推送到 GitHub：
+1. 刪除（或停用）`.github/workflows/update.yml`，避免排程一直失敗。
+2. Settings → Pages → Source 改成 **Deploy from a branch**，Branch 選 `main`（或你的預設分支），資料夾選 **/docs**。
+3. 把 repo clone 到自己電腦，放入這些檔案後，在該資料夾執行：
+       python update_and_push.py
+4. 要自動化：Windows「工作排程器」建立工作，動作＝啟動程式 `python`，
+   引數 `update_and_push.py`，「開始於」填 repo 資料夾，觸發程序設為每天或每幾小時。
+   電腦需開機；可勾選「錯過排程時儘速執行」。
